@@ -183,7 +183,7 @@ const ProductDetailModal = ({ productName, onClose }: ProductDetailModalProps) =
               initial={{ opacity: reducedMotion ? 1 : 0, y: reducedMotion ? 0 : 70 }}
               animate={{ opacity: 1, y: 0 }}
               transition={reducedMotion ? { duration: 0 } : { duration: 0.85, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className="p-8 md:p-12 flex flex-col justify-center max-w-lg mx-auto w-full"
+              className="p-8 md:p-12 flex flex-col justify-center max-w-lg mx-auto w-full min-w-0"
             >
               <Breadcrumbs current={displayName} onNavigate={onClose} />
               <p className="text-[10px] font-medium tracking-[0.25em] uppercase text-primary mb-1">{selected.team}</p>

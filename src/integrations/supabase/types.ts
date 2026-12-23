@@ -20,7 +20,7 @@ export type Database = {
           created_at: string
           email: string
           id: string
-          items: Json
+          items: NonNullable<Json>
           order_number: string
           shipping: number
           status: string
@@ -31,12 +31,13 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           carrier?: string | null
           created_at?: string
           email: string
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           order_number: string
           shipping?: number
           status?: string
@@ -52,7 +53,7 @@ export type Database = {
           created_at?: string
           email?: string
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           order_number?: string
           shipping?: number
           status?: string
@@ -72,6 +73,7 @@ export type Database = {
           product_key: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           goal?: number
           ordered?: number
@@ -94,6 +96,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -120,6 +123,7 @@ export type Database = {
           rating: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -147,6 +151,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string

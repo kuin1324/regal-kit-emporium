@@ -23,6 +23,7 @@ const Footer = () => {
           <div>
             <h4 className="font-display text-xs font-semibold tracking-[0.2em] uppercase text-foreground mb-4">{t("footer.info")}</h4>
             <ul className="space-y-2">
+              <li><Link to="/request-shirt" className="text-sm text-muted-foreground hover:text-primary transition-colors">Request a shirt</Link></li>
               <li><Link to="/over-ons" className="text-sm text-muted-foreground hover:text-primary transition-colors">{t("nav.about")}</Link></li>
               <li><Link to="/favorieten" className="text-sm text-muted-foreground hover:text-primary transition-colors">{t("nav.favorites")}</Link></li>
             </ul>

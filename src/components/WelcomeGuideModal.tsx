@@ -12,6 +12,7 @@ const features = [
   { icon: Sparkles, title: "View shirt details", description: "Open a shirt for its photos, name and available options." },
   { icon: MousePointerClick, title: "Select several shirts", description: "Ctrl-click or drag a box over shirts to pick many at once, then favourite or add them all to your basket." },
   { icon: Navigation, title: "Clickable breadcrumb trail", description: "Tap any step in the breadcrumb path to jump straight back to that page, search or filter." },
+  { icon: ShoppingBag, title: "Request a missing shirt", description: "Send a shirt photo, its name and optional printing details from Request a shirt." },
   { icon: Heart, title: "Save favourites", description: "Like shirts and order your favourites whenever you are ready." },
   { icon: ShoppingBag, title: "Build your basket", description: "Choose a size and add a name and number to each shirt." },
   { icon: Truck, title: "Order and track", description: "Complete your order and follow delivery with Track & Trace." },

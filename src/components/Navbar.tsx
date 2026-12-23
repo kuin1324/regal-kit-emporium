@@ -32,6 +32,7 @@ const Navbar = () => {
     { label: "Shorts", path: "/shorts" },
     { label: "Full Kits", path: "/full-kits" },
     { label: t("nav.specialEdition"), path: "/special-edition" },
+    { label: "Request a shirt", path: "/request-shirt" },
     { label: t("nav.about"), path: "/over-ons" },
   ];
 

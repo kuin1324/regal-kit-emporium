@@ -10,6 +10,7 @@ const LABELS: Record<string, string> = {
   "full-kits": "Full Kits",
   favorieten: "Favorites",
   "over-ons": "About Us",
+  "request-shirt": "Request a shirt",
   admin: "Admin",
   auth: "Login",
   "track-trace": "Track & Trace",

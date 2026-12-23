@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Download, Loader2, PackageSearch, Pencil, RefreshCw, Save, ShieldAlert, Star, Trash2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import ShirtRequestsPanel from "@/components/ShirtRequestsPanel";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { Button } from "@/components/ui/button";
@@ -410,7 +411,7 @@ const Admin = () => {
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("alle");
-  const [tab, setTab] = useState<"orders" | "reviews">("orders");
+  const [tab, setTab] = useState<"orders" | "reviews" | "requests">("orders");
 
   const load = async () => {
     setLoading(true);
@@ -531,7 +532,7 @@ const Admin = () => {
         </div>
 
         <div className="mb-6 inline-flex rounded-full border border-border p-1">
-          {(["orders", "reviews"] as const).map((key) => (
+          {(["orders", "reviews", "requests"] as const).map((key) => (
             <button
               key={key}
               onClick={() => setTab(key)}
@@ -544,7 +545,9 @@ const Admin = () => {
           ))}
         </div>
 
-        {tab === "reviews" ? (
+        {tab === "requests" ? (
+          <ShirtRequestsPanel />
+        ) : tab === "reviews" ? (
           <ReviewsPanel />
         ) : (
         <>

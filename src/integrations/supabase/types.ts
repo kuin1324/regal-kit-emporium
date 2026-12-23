@@ -144,6 +144,43 @@ export type Database = {
         }
         Relationships: []
       }
+      shirt_requests: {
+        Row: {
+          created_at: string
+          custom_name: string
+          custom_number: string
+          customer_name: string
+          email: string
+          email_notification_sent: boolean
+          id: string
+          photo_path: string
+          shirt_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          custom_name?: string
+          custom_number?: string
+          customer_name: string
+          email: string
+          email_notification_sent?: boolean
+          id: string
+          photo_path: string
+          shirt_name: string
+        }
+        Update: {
+          created_at?: string
+          custom_name?: string
+          custom_number?: string
+          customer_name?: string
+          email?: string
+          email_notification_sent?: boolean
+          id?: string
+          photo_path?: string
+          shirt_name?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string

@@ -1,2 +1,5 @@
-- [x] Add a quiz to every shirt with factual questions and answer explanations.
-- [x] Verify quiz coverage, scoring, and the complete customer flow.
+- [x] Remove the quiz from shirt details.
+- [x] Add a missing-shirt request page with a photo, shirt name and optional name/number printing.
+- [x] Store requests privately and add an admin requests tab.
+- [ ] Verify form submission, privacy, navigation and mobile layout.
+- [ ] Send an Outlook notification for each missing-shirt request.

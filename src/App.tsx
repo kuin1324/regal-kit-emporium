@@ -13,6 +13,7 @@ import AdminUnlock from "@/components/AdminUnlock";
 import SiteMotion from "@/components/SiteMotion";
 
 import Index from "./pages/Index.tsx";
+import ShirtRequest from "./pages/ShirtRequest";
 import Auth from "./pages/Auth.tsx";
 import OverOns from "./pages/OverOns.tsx";
 import Collectie from "./pages/Collectie.tsx";
@@ -51,6 +52,7 @@ const App = () => (
             <Route path="/shorts" element={<Shorts />} />
             <Route path="/full-kits" element={<FullKits />} />
             <Route path="/favorieten" element={<Favorieten />} />
+            <Route path="/request-shirt" element={<ShirtRequest />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/admin" element={<Admin />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

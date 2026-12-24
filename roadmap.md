@@ -1,5 +1,5 @@
 - [x] Remove the quiz from shirt details.
 - [x] Add a missing-shirt request page with a photo, shirt name and optional name/number printing.
 - [x] Store requests privately and add an admin requests tab.
-- [ ] Verify form submission, privacy, navigation and mobile layout.
-- [ ] Send an Outlook notification for each missing-shirt request.
+- [x] Verify form submission with a simulated successful response, privacy, navigation and mobile layout.
+- [x] Connect Outlook notifications to newly saved requests; delivery not yet verified in the real inbox.

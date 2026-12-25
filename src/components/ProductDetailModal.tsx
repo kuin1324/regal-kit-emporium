@@ -7,6 +7,7 @@ import { useCart } from "@/context/CartContext";
 import { useCurrency } from "@/context/CurrencyContext";
 import { collectieShirts } from "@/data/collectie_shirts";
 import { publicCollectieShirts } from "@/data/public_collectie";
+import { allCollectieItems } from "@/lib/collection";
 
 import ZoomableImage from "@/components/ZoomableImage";
 import ShirtImage from "@/components/ShirtImage";
@@ -17,7 +18,7 @@ import { findProduct, mergeById, productIdentity } from "@/lib/productIdentity";
 
 type AnyProduct = (typeof collectieShirts)[number] | (typeof publicCollectieShirts)[number];
 
-export const allProducts: AnyProduct[] = mergeById<AnyProduct>(collectieShirts, publicCollectieShirts);
+export const allProducts = allCollectieItems;
 
 
 

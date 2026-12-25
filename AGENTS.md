@@ -1,2 +1,3 @@
 - Public-page section reveals use a shared IntersectionObserver; animate only opacity and transforms and respect reduced-motion preferences to keep navigation and scrolling usable.
 - Missing-shirt requests use a validated public submission function, private photo storage and admin-only reads so customer contact details and photos are never exposed publicly.
+- Admin folder imports persist in imported_products with admin-only writes; photo storage permits reads only for published products or admins. Load importedCatalog before dynamically importing App so all existing static category lists include imports.

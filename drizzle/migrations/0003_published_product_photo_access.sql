@@ -1,0 +1,3 @@
+DROP POLICY "Public product photos" ON storage.objects;
+CREATE POLICY "Published product photos" ON storage.objects FOR SELECT TO anon USING (bucket_id='product-photos' AND split_part(name,'/',1) IN (SELECT id::text FROM public.imported_products WHERE published));
+CREATE POLICY "Published photos or admin" ON storage.objects FOR SELECT TO authenticated USING (bucket_id='product-photos' AND (split_part(name,'/',1) IN (SELECT id::text FROM public.imported_products WHERE published) OR (select private.has_role((select auth.uid()),'admin'))));

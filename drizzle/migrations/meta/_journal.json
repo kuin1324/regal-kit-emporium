@@ -15,6 +15,20 @@
       "when": 1797988609714,
       "tag": "0001_shirt_request_notifications",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798206856025,
+      "tag": "0002_admin_product_import_and_request_replies",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798206884214,
+      "tag": "0003_published_product_photo_access",
+      "breakpoints": true
     }
   ]
 }

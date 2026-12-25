@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Loader2, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import ShirtRequestReply from "@/components/ShirtRequestReply";
 
 export default function ShirtRequestsPanel() {
   const [page, setPage] = useState(0);
@@ -39,7 +40,7 @@ export default function ShirtRequestsPanel() {
     {!requests.data.count && <p className="py-12 text-center text-muted-foreground">No shirt requests yet.</p>}
     {requests.data.rows.map(row => <article key={row.id} className="grid gap-5 rounded-xl border border-border bg-card p-5 sm:grid-cols-[140px_1fr]">
       {row.photoUrl ? <a href={row.photoUrl} target="_blank" rel="noopener noreferrer" aria-label={`View photo of ${row.shirt_name}`}><img src={row.photoUrl} alt={row.shirt_name} className="h-44 w-full rounded-lg bg-muted object-contain" /></a> : <p className="text-sm text-muted-foreground">Photo unavailable</p>}
-      <div><h3 className="font-semibold text-primary">{row.shirt_name}</h3><p className="mt-2 text-sm">{row.customer_name} · <a href={`mailto:${row.email}`} className="underline">{row.email}</a></p><p className="mt-2 text-sm text-muted-foreground">Printed name: {row.custom_name || "None"} · Number: {row.custom_number || "None"}</p><p className="mt-2 text-xs text-muted-foreground">Outlook notification: {row.email_notification_sent ? "Sent" : "Not sent — request saved here"}</p><p className="mt-2 text-xs text-muted-foreground">{new Date(row.created_at).toLocaleString("en-GB")}</p><Button variant="outline" size="sm" disabled={remove.isPending} className="mt-4 text-destructive" onClick={() => { if (window.confirm("Delete this shirt request and its photo?")) remove.mutate(row); }}><Trash2 className="mr-2 h-4 w-4" />Delete request</Button></div>
+      <div><h3 className="font-semibold text-primary">{row.shirt_name}</h3><p className="mt-2 text-sm">{row.customer_name} · <a href={`mailto:${row.email}`} className="underline">{row.email}</a></p><p className="mt-2 text-sm text-muted-foreground">Printed name: {row.custom_name || "None"} · Number: {row.custom_number || "None"}</p><p className="mt-2 text-xs text-muted-foreground">Outlook notification: {row.email_notification_sent ? "Sent" : "Not sent — request saved here"}</p><p className="mt-2 text-xs text-muted-foreground">{new Date(row.created_at).toLocaleString("en-GB")}</p><ShirtRequestReply request={row} /><Button variant="outline" size="sm" disabled={remove.isPending} className="mt-4 text-destructive" onClick={() => { if (window.confirm("Delete this shirt request and its photo?")) remove.mutate(row); }}><Trash2 className="mr-2 h-4 w-4" />Delete request</Button></div>
     </article>)}
     {requests.data.count > 20 && <div className="flex items-center justify-center gap-4"><Button variant="outline" disabled={page === 0} onClick={() => setPage(p => p - 1)}>Previous</Button><span className="text-sm">Page {page + 1}</span><Button variant="outline" disabled={(page + 1) * 20 >= requests.data.count} onClick={() => setPage(p => p + 1)}>Next</Button></div>}
   </div>;

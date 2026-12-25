@@ -14,6 +14,49 @@ export type Database = {
   }
   public: {
     Tables: {
+      imported_products: {
+        Row: {
+          colors: string[]
+          created_at: string
+          gallery: string[]
+          id: string
+          image: string
+          leagues: string[]
+          name: string
+          price: number
+          published: boolean
+          source_key: string
+          team: string
+        }
+        ComputedFields: never
+        Insert: {
+          colors?: string[]
+          created_at?: string
+          gallery?: string[]
+          id?: string
+          image: string
+          leagues?: string[]
+          name: string
+          price?: number
+          published?: boolean
+          source_key: string
+          team?: string
+        }
+        Update: {
+          colors?: string[]
+          created_at?: string
+          gallery?: string[]
+          id?: string
+          image?: string
+          leagues?: string[]
+          name?: string
+          price?: number
+          published?: boolean
+          source_key?: string
+          team?: string
+        }
+        Relationships: []
+      }
       orders: {
         Row: {
           carrier: string | null
@@ -146,6 +189,8 @@ export type Database = {
       }
       shirt_requests: {
         Row: {
+          admin_reply: string
+          availability: string
           created_at: string
           custom_name: string
           custom_number: string
@@ -154,10 +199,13 @@ export type Database = {
           email_notification_sent: boolean
           id: string
           photo_path: string
+          replied_at: string | null
           shirt_name: string
         }
         ComputedFields: never
         Insert: {
+          admin_reply?: string
+          availability?: string
           created_at?: string
           custom_name?: string
           custom_number?: string
@@ -166,9 +214,12 @@ export type Database = {
           email_notification_sent?: boolean
           id: string
           photo_path: string
+          replied_at?: string | null
           shirt_name: string
         }
         Update: {
+          admin_reply?: string
+          availability?: string
           created_at?: string
           custom_name?: string
           custom_number?: string
@@ -177,6 +228,7 @@ export type Database = {
           email_notification_sent?: boolean
           id?: string
           photo_path?: string
+          replied_at?: string | null
           shirt_name?: string
         }
         Relationships: []

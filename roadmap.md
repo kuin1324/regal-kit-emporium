@@ -1,5 +1,4 @@
-- [x] Remove the quiz from shirt details.
-- [x] Add a missing-shirt request page with a photo, shirt name and optional name/number printing.
-- [x] Store requests privately and add an admin requests tab.
-- [x] Verify form submission with a simulated successful response, privacy, navigation and mobile layout.
-- [x] Connect Outlook notifications to newly saved requests; delivery not yet verified in the real inbox.
+- [ ] Add admin parent-folder selection/drop, child-folder previews and ordered photo imports.
+- [ ] Make persisted imported products available in collections, details and ordering.
+- [ ] Add private availability/reply controls to shirt requests.
+- [ ] Test folder grouping, ordering, prices, access and the admin interaction.

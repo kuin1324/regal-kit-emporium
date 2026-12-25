@@ -1,13 +1,14 @@
 import { collectieShirts } from "@/data/collectie_shirts";
 import { publicCollectieShirts } from "@/data/public_collectie";
 import { mergeById } from "@/lib/productIdentity";
+import { importedCatalog } from "@/lib/importedCatalog";
 
 /**
  * Volledige collectie: handmatige items eerst, daarna de gegenereerde
  * public-collectie. Varianten met dezelfde naam blijven aparte producten;
  * alleen exact dezelfde SKU/foto wordt samengevoegd.
  */
-export const allCollectieItems = mergeById(collectieShirts, publicCollectieShirts);
+export const allCollectieItems = mergeById(collectieShirts, publicCollectieShirts, importedCatalog);
 
 export const isLongSleeve = (name: string) => /long\s?sleeve/i.test(name);
 export const isShorts = (name: string) => /\bshorts?\b/i.test(name);

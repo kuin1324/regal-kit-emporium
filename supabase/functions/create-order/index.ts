@@ -67,6 +67,18 @@ Deno.serve(async (req) => {
       userId = data.user?.id ?? null;
     }
 
+    const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
+    const importedIds = [...new Set((items as Array<Record<string, unknown>>).map(item => clean(item?.sku, 64)).filter(sku => /^IMP-[0-9a-f-]{36}$/i.test(sku)).map(sku => sku.slice(4)))];
+    const imported = new Map<string, { entry: CatalogEntry; image: string | null }>();
+    if (importedIds.length) {
+      const { data: products, error: productError } = await admin.from("imported_products").select("id,name,price,image").eq("published", true).in("id", importedIds);
+      if (productError) throw productError;
+      for (const product of products ?? []) {
+        const { data: photo } = await admin.storage.from("product-photos").createSignedUrl(product.image, 86400);
+        imported.set(`IMP-${product.id}`.toUpperCase(), { entry: { name: product.name, price: Number(product.price), nameKey: null, availability: "ready" }, image: photo?.signedUrl ?? null });
+      }
+    }
+
     // Prijzen server-side herberekenen op basis van de vaste catalogus.
     const priced: Array<Record<string, unknown>> = [];
     const preorders = new Map<string, number>();
@@ -74,9 +86,10 @@ Deno.serve(async (req) => {
     let count = 0;
 
     for (const raw of items as Array<Record<string, unknown>>) {
-      const sku = clean(raw?.sku, 32).toUpperCase();
+      const sku = clean(raw?.sku, 64).toUpperCase();
       const name = clean(raw?.name, 200);
-      const found = (sku && CATALOG[sku])
+      const savedImport = imported.get(sku);
+      const found = savedImport ? { sku, entry: savedImport.entry } : (sku && CATALOG[sku])
         ? { sku, entry: CATALOG[sku] }
         : BY_NAME.get(baseName(name).toLowerCase());
       if (!found) return bad(`Onbekend artikel: ${name || sku || "?"}`);
@@ -93,7 +106,7 @@ Deno.serve(async (req) => {
 
       // Alleen een eigen /collectie/-pad toestaan; verder niets uit de browser overnemen.
       const rawImage = clean(raw?.image, 300);
-      const image = rawImage.startsWith("/collectie/") ? rawImage : null;
+      const image = savedImport ? savedImport.image : rawImage.startsWith("/collectie/") ? rawImage : null;
 
       const unitPrice = found.entry.price + (customized ? CUSTOM_PRICE : 0);
       subtotal += unitPrice * qty;
@@ -118,7 +131,6 @@ Deno.serve(async (req) => {
     const shipping = calculateShipping(count);
     const total = subtotal + shipping;
 
-    const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
     const orderNumber = `HOFS-${crypto.randomUUID().replace(/-/g, "").slice(0, 5).toUpperCase()}`;
 
     const { error: insertError } = await admin.from("orders").insert({

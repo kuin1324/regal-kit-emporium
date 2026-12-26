@@ -200,6 +200,9 @@ export type Database = {
           id: string
           photo_path: string
           replied_at: string | null
+          reply_email_key: string
+          reply_email_sent_at: string | null
+          reply_email_state: string
           shirt_name: string
         }
         ComputedFields: never
@@ -215,6 +218,9 @@ export type Database = {
           id: string
           photo_path: string
           replied_at?: string | null
+          reply_email_key?: string
+          reply_email_sent_at?: string | null
+          reply_email_state?: string
           shirt_name: string
         }
         Update: {
@@ -229,6 +235,9 @@ export type Database = {
           id?: string
           photo_path?: string
           replied_at?: string | null
+          reply_email_key?: string
+          reply_email_sent_at?: string | null
+          reply_email_state?: string
           shirt_name?: string
         }
         Relationships: []

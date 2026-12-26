@@ -1,0 +1,1 @@
+ALTER TABLE public.shirt_requests ADD COLUMN reply_email_sent_at timestamptz, ADD COLUMN reply_email_state text NOT NULL DEFAULT 'idle' CHECK(reply_email_state IN ('idle','sending','sent','unknown')), ADD COLUMN reply_email_key text NOT NULL DEFAULT '';

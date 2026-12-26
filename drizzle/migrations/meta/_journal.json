@@ -29,6 +29,13 @@
       "when": 1798206884214,
       "tag": "0003_published_product_photo_access",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798280941089,
+      "tag": "0004_shirt_request_reply_delivery",
+      "breakpoints": true
     }
   ]
 }

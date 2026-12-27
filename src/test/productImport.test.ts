@@ -1,5 +1,5 @@
 import { describe,expect,it } from 'vitest';
-import { groupProductFolders, importPrice, validateImportPhoto } from '@/lib/productImport';
+import { formatImportSize, groupProductFolders, importPrice, importTotalBytes, MAX_IMPORT_TOTAL_BYTES, thumbnailFirst, validateImportPhoto } from '@/lib/productImport';
 import { shirtReplyMailto,shirtReplyText } from '@/lib/shirtReply';
 const photo=(path:string)=>({path,file:new File(['photo'],path.split('/').at(-1)!,{type:'image/jpeg'})});
 describe('admin folder imports',()=>{
@@ -11,6 +11,22 @@ describe('admin folder imports',()=>{
  it('orders photos naturally, making photo 1 the main image',()=>{
    const [group]=groupProductFolders(['10','2','1'].map(n=>photo(`Upload/Colombia Shirt/${n}.jpg`)));
    expect(group.photos.map(p=>p.file.name)).toEqual(['1.jpg','2.jpg','10.jpg']);
+ });
+ it('accepts one directly selected product folder',()=>{
+   const groups=groupProductFolders([photo('Ajax Shirt/1.jpg'),photo('Ajax Shirt/2.jpg')]);
+   expect(groups).toHaveLength(1);
+   expect(groups[0].name).toBe('Ajax Shirt');
+   expect(groups[0].photos.map(p=>p.file.name)).toEqual(['1.jpg','2.jpg']);
+ });
+ it('moves the chosen thumbnail first without changing the other photo order',()=>{
+   expect(thumbnailFirst(['1.jpg','2.jpg','10.jpg'],1)).toEqual(['2.jpg','1.jpg','10.jpg']);
+   expect(thumbnailFirst(['1.jpg','2.jpg'],99)).toEqual(['2.jpg','1.jpg']);
+ });
+ it('tracks the total import size against the 10 GB limit',()=>{
+   const groups=groupProductFolders([photo('Upload/Ajax Shirt/1.jpg'),photo('Upload/Ajax Shirt/2.jpg')]);
+   expect(importTotalBytes(groups)).toBe(10);
+   expect(MAX_IMPORT_TOTAL_BYTES).toBe(10*1024*1024*1024);
+   expect(formatImportSize(MAX_IMPORT_TOTAL_BYTES)).toBe('10.0 GB');
  });
  it('ignores unsupported files and keeps same-named folders separate',()=>{
    const groups=groupProductFolders([photo('Upload/A/Shirt/1.jpg'),photo('Upload/B/Shirt/2.jpg'),photo('Upload/Other/note.txt')]);

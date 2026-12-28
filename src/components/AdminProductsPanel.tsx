@@ -55,7 +55,7 @@ export default function AdminProductsPanel() {
     queryFn: async () => {
       const { data, error, count } = await supabase
         .from('imported_products')
-        .select('id,name,price,image,gallery,published,source_key')
+        .select('id,name,price,image,gallery,published,source_key', { count: 'exact' })
         .order('created_at', { ascending: false })
         .order('id')
         .range(page * 20, page * 20 + 19);

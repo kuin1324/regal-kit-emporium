@@ -4,5 +4,5 @@
 - [x] Test folder grouping, ordering, prices, access and the admin interaction; all 21 tests passed.
 - [x] Add both checked email drafts and direct Outlook replies, with duplicate-send protection; deployed authentication/validation checked, UI send success simulated. Real Outlook delivery was not tested to avoid contacting customers.
 
-- [ ] Support parent-folder imports up to 10 GB and selectable thumbnails per imported product.
-- [ ] Verify and explain the hidden mobile admin access gesture.
+- [x] Support a 10 GB total folder limit and per-product thumbnail changes; live small-folder import, stored photo bytes and collection display verified. A full 10 GB upload was not exercised.
+- [x] Verify the hidden mobile admin access: seven quick top-left taps open /admin; admin sign-in remains required.

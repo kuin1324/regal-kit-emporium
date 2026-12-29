@@ -6,3 +6,5 @@
 
 - [x] Support a 10 GB total folder limit and per-product thumbnail changes; live small-folder import, stored photo bytes and collection display verified. A full 10 GB upload was not exercised.
 - [x] Verify the hidden mobile admin access: seven quick top-left taps open /admin; admin sign-in remains required.
+
+- [x] Refresh the open website after publishing, thumbnail changes and deletion; verified a real temporary import via direct viewing without reload, anonymous product/photo access and cleanup. All 26 tests passed.

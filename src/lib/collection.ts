@@ -1,7 +1,7 @@
 import { collectieShirts } from "@/data/collectie_shirts";
 import { publicCollectieShirts } from "@/data/public_collectie";
 import { mergeById } from "@/lib/productIdentity";
-import { importedCatalog } from "@/lib/importedCatalog";
+import { importedCatalog, loadImportedCatalog } from "@/lib/importedCatalog";
 
 /**
  * Volledige collectie: handmatige items eerst, daarna de gegenereerde
@@ -55,3 +55,29 @@ export const allCountries = teamCounts.filter((t) => COUNTRIES.has(t.team));
 
 /** Eerst alle clubs, daarna alle landen. */
 export const topTeams = [...topClubs, ...topCountries];
+
+/** Refresh the already-open site's catalog after an admin write. Keep array
+ * identities intact because product details and category pages share them. */
+export async function refreshCollectionCatalog() {
+  await loadImportedCatalog();
+  const replace = <T,>(target: T[], values: T[]) => {
+    target.splice(0, target.length, ...values);
+  };
+  replace(allCollectieItems, mergeById(collectieShirts, publicCollectieShirts, importedCatalog));
+  replace(longSleeveItems, allCollectieItems.filter(p => isLongSleeve(p.name)));
+  replace(shortsItems, allCollectieItems.filter(p => isShorts(p.name) && !isFullKit(p.name)));
+  replace(fullKitItems, allCollectieItems.filter(p => isFullKit(p.name)));
+  const teams = new Map<string, { team: string; image: string; count: number }>();
+  for (const product of allCollectieItems) {
+    if (!product.team) continue;
+    const existing = teams.get(product.team);
+    if (existing) existing.count++;
+    else teams.set(product.team, { team: product.team, image: product.image, count: 1 });
+  }
+  const ranked = [...teams.values()].sort((a, b) => b.count - a.count);
+  replace(allClubs, ranked.filter(t => !COUNTRIES.has(t.team)));
+  replace(allCountries, ranked.filter(t => COUNTRIES.has(t.team)));
+  replace(topClubs, allClubs.slice(0, PER_GROUP));
+  replace(topCountries, allCountries.slice(0, PER_GROUP));
+  replace(topTeams, [...topClubs, ...topCountries]);
+}

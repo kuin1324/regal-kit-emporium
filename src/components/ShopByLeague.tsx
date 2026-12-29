@@ -17,9 +17,8 @@ const leagues = [
 
 /** Competities uit de data die nog niet in de hoofdtegels staan. */
 const KNOWN = new Set(["Eredivisie", "Serie A", "La Liga", "Ligue 1", "Nationaal", "Special"]);
-const extraLeagues = collectLeagues(allCollectieItems).filter((l) => !KNOWN.has(l));
-
 const ShopByLeague = () => {
+  const extraLeagues = collectLeagues(allCollectieItems).filter((l) => !KNOWN.has(l));
   const { t } = useTranslation();
   const [expanded, setExpanded] = useState(false);
 

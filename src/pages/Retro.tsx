@@ -8,9 +8,8 @@ import CollectionView from "@/components/CollectionView";
 import ProductDetailModal, { allProducts } from "@/components/ProductDetailModal";
 import { useTranslation } from "react-i18next";
 
-const items = allProducts.filter((p) => p.leagues.includes("Retro"));
-
 const Retro = () => {
+  const items = allProducts.filter((p) => p.leagues.includes("Retro"));
   const { t } = useTranslation();
   const [selected, setSelected] = useState<string | null>(null);
 

@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { FolderUp, Loader2, Trash2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
-import { allCollectieItems, COUNTRIES } from '@/lib/collection';
+import { allCollectieItems, COUNTRIES, refreshCollectionCatalog } from '@/lib/collection';
 import {
   droppedFolderPhotos,
   formatImportSize,
@@ -158,10 +159,15 @@ export default function AdminProductsPanel() {
           throw error;
         }
       }
-      setMessage(`${added} products added. ${skipped} previously imported folders skipped. Reload the website to see your new products.`);
+      await refreshCollectionCatalog();
+      setMessage(`${added} products added. ${skipped} previously imported folders skipped. Published products are now available on the website.`);
       await client.invalidateQueries({ queryKey: ['admin-imported-products'] });
     } catch (error) {
       setMessage(`${added} products added. ${error instanceof Error ? error.message : 'Import failed. Please retry.'}`);
+      // Earlier products in a partially failed batch are already published.
+      if (added) await refreshCollectionCatalog().catch(() => {
+        setMessage(`${added} products saved. The collection could not refresh; reload the website.`);
+      });
       await client.invalidateQueries({ queryKey: ['admin-imported-products'] });
     } finally {
       setBusy(false);
@@ -177,9 +183,14 @@ export default function AdminProductsPanel() {
       const { error: photoError } = await supabase.storage.from('product-photos').remove(gallery);
       if (photoError) throw new Error('Product deleted, but its stored photos could not be removed.');
     },
-    onSuccess: () => {
-      setMessage('Product removed. Reload the website to update the collection.');
-      client.invalidateQueries({ queryKey: ['admin-imported-products'] });
+    onSuccess: async () => {
+      try {
+        await refreshCollectionCatalog();
+        setMessage('Product removed from the website.');
+      } catch {
+        setMessage('Product removed, but the collection could not refresh. Reload the website.');
+      }
+      await client.invalidateQueries({ queryKey: ['admin-imported-products'] });
     },
     onError: (error) => setMessage(error.message),
   });
@@ -191,9 +202,14 @@ export default function AdminProductsPanel() {
       const { error } = await supabase.from('imported_products').update({ image: path, gallery }).eq('id', row.id);
       if (error) throw error;
     },
-    onSuccess: (_data, { row }) => {
-      setMessage(`Thumbnail updated for ${row.name}. Reload the website to update the collection.`);
-      client.invalidateQueries({ queryKey: ['admin-imported-products'] });
+    onSuccess: async (_data, { row }) => {
+      try {
+        await refreshCollectionCatalog();
+        setMessage(`Thumbnail updated for ${row.name}.`);
+      } catch {
+        setMessage('Thumbnail saved, but the collection could not refresh. Reload the website.');
+      }
+      await client.invalidateQueries({ queryKey: ['admin-imported-products'] });
     },
     onError: (error) => setMessage(`Could not update the thumbnail: ${error.message}`),
   });
@@ -359,6 +375,14 @@ export default function AdminProductsPanel() {
                       </SelectContent>
                     </Select>
                   </div>
+                  <Button
+                    asChild
+                    variant="outline"
+                    size="sm"
+                    disabled={busy}
+                  >
+                    <Link to={`/collectie?q=${encodeURIComponent(`IMP-${row.id}`)}`}>View on website</Link>
+                  </Button>
                   <Button
                     variant="outline"
                     size="sm"
